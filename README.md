@@ -1,64 +1,75 @@
-# ET Study Space — A/L Engineering Technology
+# ET Study Space — Expanded A/L Engineering Technology platform
 
-A React + Vite starter application for a Sinhala-first Sri Lankan A/L Engineering Technology study helper.
+## Included in this build
+- NIE 2017 syllabus map: Grade 12 (9 competencies) and Grade 13 (8 competencies)
+- Sinhala-first topic map and learning notes
+- 17 lesson modules across the Grade 12 and 13 syllabus areas
+- 25 original practice MCQs with explanations (clearly not official past-paper questions)
+- Interactive DC Ohm's-law circuit (voltage/resistance controls, switch, current and power calculations)
+- Four-stroke engine teaching sequence
+- Pump flow diagram and hydroelectric energy conversion sequence
+- Sinhala AI tutor UI with Express backend endpoint
+- AI tutor instructions: Sinhala, English technical terms in brackets, step-by-step calculations, uncertainty handling
+- Personal notes, lesson completion, bookmarks, local browser persistence, JSON backup
+- Responsive pastel-pink interface and dark mode
+
+## Important verification note
+The syllabus map is based on the NIE A/L Engineering Technology syllabus (2017 implementation) and its Grade 13 teacher guide. The Grade 12 and Grade 13 units/competencies shown are sourced from the official NIE document, but the 17 teaching modules and 25 MCQs are original study-support content, not NIE-published lesson text or official examination questions. A subject teacher should review the teaching explanations and question answers before using them as authoritative exam material.
+
+## Official source documents
+- NIE Engineering Technology syllabus, Grades 12–13 (implemented from 2017): https://nie.lk/pdffiles/tg/sALSyl%20EngTec.pdf
+- NIE Grade 13 Engineering Technology Teacher Guide (2017): https://nie.lk/pdffiles/tg/sGr13TG%20EngiTech.pdf
+- NIE other materials page (includes Grade 12 and Grade 13 Engineering Technology practical activity manuals): https://nie.lk/showom2
+- Department of Examinations evaluation reports and question-paper resources: https://www.doenets.lk/evaluationreports
+- Example Department of Examinations ET past paper (2019 old syllabus): https://www.doenets.lk/documents/past-papers/65E1-2%28OLD%29.pdf
+
+The syllabus file itself states it is the 2017 implementation. Always check NIE for a newer revision before relying on it for a future exam year.
 
 ## Requirements
-- Node.js 18+ (prefer current LTS)
+- Node.js 18+ (current LTS recommended)
 - npm
+- OpenAI API key for the AI tutor (optional; other website features work without it)
 
-## Run locally
+## Install and run
 1. Extract the ZIP.
-2. Open a terminal in the extracted `al_et_study_helper` folder.
-3. Install dependencies:
+2. Open the project folder in VS Code or a terminal.
+3. Install packages:
 
    ```bash
    npm install
    ```
 
-4. Start the development server:
+4. Copy `.env.example` to `.env`.
+5. Put your API key in `.env`:
+
+   ```env
+   OPENAI_API_KEY=your_real_api_key
+   OPENAI_MODEL=gpt-4.1-mini
+   API_PORT=8787
+   ```
+
+6. Run both frontend and tutor backend:
 
    ```bash
    npm run dev
    ```
 
-5. Open the local URL printed by Vite (usually `http://localhost:5173`).
+7. Open `http://localhost:5173`.
 
-## Build for deployment
+If you do not configure the API key, the website still runs; the tutor page explains that the AI service is not configured. Never commit `.env` or expose your API key in frontend code.
 
+## Build
 ```bash
 npm run build
 npm run preview
 ```
+For deployment, host the built `dist/` frontend and the Express server separately (or configure a single Node host to serve both). Set the same environment variables securely on the server.
 
-The production files are generated in `dist/`. Deploy that folder to a static hosting provider.
+## Edit content
+- `src/content.json`: syllabus competencies, lesson content and question bank.
+- `src/App.jsx`: interface and interactions.
+- `src/styles.css`: design.
+- `server/index.js`: AI tutor API and tutor instructions.
 
-## Included working features
-- Sinhala-first responsive interface with pastel pink theme
-- Light/dark mode
-- Grade filter and lesson search
-- Sample lesson library with lesson detail view
-- Lesson completion tracking
-- Bookmarks
-- MCQ practice with instant feedback and explanations
-- Personal notes (create/delete)
-- Study task planner (create/complete/delete)
-- Formula reference section
-- Sinhala-English technical dictionary
-- Local JSON data backup
-- Local persistence using browser LocalStorage
-
-## Important educational/content limitations
-This is a functional starter application, not a complete or officially verified A/L ET syllabus resource. The included lessons, questions, and formulas are sample starter content. Verify all topics, formulas, answers, past papers, and marking schemes against current official Sri Lankan NIE and Department of Examinations materials before using them for exam preparation.
-
-The Past Papers page is intentionally a source-ready placeholder; no fabricated official papers or marking schemes are included.
-
-## Where to edit content
-- `src/data.js`: add/edit lessons, MCQs, and technical dictionary terms.
-- `src/App.jsx`: page logic and features.
-- `src/styles.css`: visual design and responsive styling.
-
-## Storage
-Personal notes, study tasks, lesson progress, bookmarks, and quiz attempts are stored in the current browser on the current device. Clearing browser site data may erase them. Use **දත්ත Backup කරගන්න** regularly to download a JSON backup.
-
-## AI tutor / accounts / cloud sync
-These are not connected in this starter build. A real AI tutor requires a secure backend and an AI API integration; never place secret API keys in frontend code. Student accounts, cloud synchronization, admin roles, PDF generation, and offline PWA support are further development stages.
+## Limitations / next production tasks
+This is an expanded working educational starter, not yet a complete official content archive. It does not include scanned or reproduced past-paper PDFs, official marking schemes, student login/cloud sync, admin publishing workflow, or a full question bank for every competency level. Add past papers only from authorized sources and preserve their year/paper identifiers. Have a qualified ET teacher verify all lesson content and answer keys. Local notes/bookmarks/progress are stored in the browser; export a backup regularly.
